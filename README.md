@@ -1,59 +1,200 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# EduSpace - Enhanced Learning Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+EduSpace adalah platform LMS modern yang dirancang dengan fokus pada UX dan aksesibilitas, menggabungkan fitur Google Classroom dengan peningkatan signifikan untuk pengalaman pengguna.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 1. The "Zen" Dashboard
+- Urgency-First Banner untuk tugas mendesak
+- Visual Progress Ring dengan color coding
+- Smart Notification Hub (Mandatory vs Informational)
+- Upcoming assignments sidebar
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 2. Auto-Vault
+- Zero-effort categorization dengan AI
+- Universal file preview (PDF, text, zip)
+- Organized by course, week, dan topic
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 3. Contextual Micro-Forum
+- Reddit-style threaded discussions
+- Upvote system (no downvote)
+- Embedded di assignment/material
 
-## Learning Laravel
+### 4. Collaborative Group Hub
+- Task-based progress tracking
+- One-click gentle nudge
+- Auto-escalation ke dosen
+- Shared sandbox untuk files
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 5. Helicopter View Dashboard
+- Color-coded status matrix
+- Bulk action panel
+- One-screen grading dengan AI assistance
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi
 
-## Laravel Sponsors
+- **Framework**: Laravel 12
+- **PHP**: 8.2+
+- **Database**: SQLite (dev), MySQL/PostgreSQL (production)
+- **Queue**: Database driver
+- **Cache**: Database driver
+- **Frontend**: Blade, Alpine.js, Tailwind CSS
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Instalasi
 
-### Premium Partners
+### Requirements
+- PHP 8.2 atau lebih tinggi
+- Composer
+- Node.js & NPM
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Setup
+
+```bash
+# Clone repository
+git clone <repository-url>
+cd eduspace
+
+# Install dependencies
+composer install
+npm install
+
+# Setup environment
+copy .env.example .env
+php artisan key:generate
+
+# Run migrations
+php artisan migrate
+
+# Seed database (optional)
+php artisan db:seed
+
+# Build assets
+npm run build
+
+# Start development server
+php artisan serve
+
+# Start queue worker (terminal terpisah)
+php artisan queue:work
+```
+
+## Konfigurasi
+
+Edit `.env` untuk menyesuaikan:
+
+```env
+# Submission Settings
+SUBMISSION_UNDO_PERIOD=10
+SUBMISSION_MAX_SIZE=10
+
+# Material Settings
+MATERIAL_MAX_SIZE=50
+MATERIAL_AI_THRESHOLD=80
+
+# Nudge Settings
+NUDGE_MAX_PER_HOUR=5
+NUDGE_ESCALATION_THRESHOLD=3
+
+# Plagiarism Detection
+PLAGIARISM_CHECK_ENABLED=true
+PLAGIARISM_THRESHOLD=80
+```
+
+## Arsitektur
+
+### Backend Structure
+```
+app/
+├── Actions/              # Single-purpose actions
+├── Contracts/            # Interfaces
+├── DataTransferObjects/  # DTOs
+├── Enums/               # Type-safe enums
+├── Events/              # Domain events
+├── Exceptions/          # Custom exceptions
+├── Helpers/             # Helper classes
+├── Http/
+│   ├── Controllers/     # Request handlers
+│   ├── Middleware/      # HTTP middleware
+│   ├── Requests/        # Form requests
+│   └── Resources/       # API resources
+├── Jobs/                # Queue jobs
+├── Listeners/           # Event listeners
+├── Models/              # Eloquent models
+├── Observers/           # Model observers
+├── Policies/            # Authorization
+├── Repositories/        # Data access layer
+├── Services/            # Business logic
+├── Traits/              # Reusable traits
+└── View/
+    └── Components/      # Blade components
+```
+
+### Security Features
+- UUID primary keys
+- Policy-based authorization
+- Rate limiting
+- CSRF protection
+- File validation
+- SQL injection prevention
+- XSS protection
+
+### Performance Optimization
+- Strategic caching
+- Query optimization dengan scopes
+- Eager loading
+- Database indexing
+- Queue untuk heavy tasks
+
+## API Documentation
+
+### Authentication
+Semua endpoint memerlukan autentikasi kecuali login.
+
+### Endpoints
+
+#### Submissions
+- `GET /api/submissions/{id}` - Get submission details
+- `GET /api/submissions/{id}/undo-status` - Check undo availability
+
+#### Groups
+- `GET /api/groups/{id}/progress` - Get group progress
+- `GET /api/groups/{id}/escalation/{userId}` - Check escalation status
+
+#### Notifications
+- `GET /api/notifications` - List notifications
+- `PATCH /api/notifications/{id}/read` - Mark as read
+- `POST /api/notifications/read-all` - Mark all as read
+
+## Testing
+
+```bash
+# Run tests
+php artisan test
+
+# Run specific test
+php artisan test --filter SubmissionTest
+```
+
+## Scheduled Tasks
+
+Tasks dijadwalkan di `routes/console.php`:
+
+- **Every minute**: Cleanup expired submissions
+- **Hourly**: Send deadline reminders
+
+Jalankan scheduler:
+```bash
+php artisan schedule:work
+```
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. Fork repository
+2. Create feature branch
+3. Commit changes
+4. Push to branch
+5. Create Pull Request
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT License

@@ -19,6 +19,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Database\Eloquent\Relations\Relation::enforceMorphMap([
+            'stream_posts' => \App\Models\StreamPost::class,
+            'classworks' => \App\Models\Classwork::class,
+            'submissions' => \App\Models\Submission::class,
+            'classes' => \App\Models\Classroom::class,
+        ]);
     }
 }

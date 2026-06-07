@@ -6,8 +6,35 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-dark: #a48d78;
+    --color-brand-active: #cbb9a4;
+    --color-brand-hover: #e6dac8;
+    --color-brand-light: #f4f1ea;
+    --color-brand-bg: #faf9f6;
+
+    --color-primary-50: var(--color-brand-bg);
+    --color-primary-100: var(--color-brand-light);
+    --color-primary-200: var(--color-brand-hover);
+    --color-primary-300: var(--color-brand-hover);
+    --color-primary-400: var(--color-brand-active);
+    --color-primary-500: var(--color-brand-active);
+    --color-primary-600: var(--color-brand-dark);
+    --color-primary-700: var(--color-brand-dark);
+    --color-primary-800: var(--color-brand-dark);
+    --color-primary-900: var(--color-brand-dark);
+
+    --color-neutral-50: var(--color-brand-bg);
+    --color-neutral-100: var(--color-brand-bg);
+    --color-neutral-200: var(--color-brand-light);
+    --color-neutral-300: var(--color-brand-light);
+    --color-neutral-400: var(--color-brand-active);
+    --color-neutral-500: var(--color-brand-dark);
+    --color-neutral-600: var(--color-brand-dark);
+    --color-neutral-700: var(--color-brand-dark);
+    --color-neutral-800: var(--color-brand-dark);
+    --color-neutral-900: var(--color-brand-dark);
 }
 
 @layer base {
@@ -17,13 +44,557 @@
 
     body {
         font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
 
-    button,
-    a,
-    input,
-    select,
-    textarea {
-        letter-spacing: 0;
+    ::selection {
+        background-color: rgba(164, 141, 120, 0.2);
     }
+}
+
+/* ═══════════════════════════════════════════════════
+   NEOMORPHISM DESIGN SYSTEM
+   Palet: #F4F1EA, #E6DAC8, #CBB9A4
+   ═══════════════════════════════════════════════════ */
+
+:root {
+    --bg:          #F4F1EA;
+    --mid:         #E6DAC8;
+    --accent:      #CBB9A4;
+
+    /* Derived neomorphism shadow colors */
+    --shadow-dark:  #c9bdae;
+    --shadow-light: #ffffff;
+
+    /* Text derived from palette */
+    --text-main:   #3a2e22;
+    --text-muted:  #8a7a68;
+    --text-sub:    #a89880;
+
+    /* Accent darks */
+    --dark:        #a48d72;
+    --darkest:     #6b5a46;
+}
+
+[x-cloak] { display: none !important; }
+
+/* ── Global Utilities ── */
+.neo-bg {
+    background: var(--bg);
+}
+
+.neo-text-main { color: var(--text-main); }
+.neo-text-muted { color: var(--text-muted); }
+.neo-text-sub { color: var(--text-sub); }
+
+/* ── Card ── */
+.neo-card {
+    background: var(--bg);
+    border-radius: 32px;
+    padding: 32px;
+    box-shadow:
+        12px 12px 30px var(--shadow-dark),
+        -12px -12px 30px var(--shadow-light),
+        inset 0 0 0 1px rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+.neo-card:hover {
+    box-shadow:
+        14px 14px 35px var(--shadow-dark),
+        -14px -14px 35px var(--shadow-light),
+        inset 0 0 0 1px rgba(255,255,255,0.5);
+}
+
+.neo-card:active {
+    box-shadow:
+        inset 8px 8px 20px var(--shadow-dark),
+        inset -8px -8px 20px var(--shadow-light);
+    transform: scale(0.99);
+}
+
+/* ── Header / Navbar ── */
+.neo-header {
+    background: var(--bg);
+    box-shadow:
+        0 8px 24px -10px var(--shadow-dark),
+        0 1px 1px rgba(255,255,255,0.8);
+    z-index: 50;
+}
+
+/* ── Sidebar ── */
+.neo-sidebar {
+    background: var(--bg);
+    box-shadow:
+        4px 0 24px -10px var(--shadow-dark),
+        1px 0 1px rgba(255,255,255,0.8);
+}
+
+/* ── Typography ── */
+.neo-heading {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.4px;
+    margin: 0;
+}
+
+/* ── Label ── */
+.neo-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--dark);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+}
+
+/* ── Input ── */
+.neo-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    border-radius: 13px;
+    box-shadow:
+        inset 5px 5px 12px var(--shadow-dark),
+        inset -5px -5px 12px var(--shadow-light);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.neo-input-wrap:focus-within {
+    box-shadow:
+        inset 6px 6px 14px var(--shadow-dark),
+        inset -6px -6px 14px var(--shadow-light),
+        0 0 0 2.5px rgba(203,185,164,0.4);
+}
+
+.neo-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 14px 14px 14px 14px;
+    font-size: 14px;
+    color: var(--text-main);
+    font-family: inherit;
+    min-height: 46px;
+    line-height: 1.4;
+}
+
+.neo-input::placeholder { color: var(--text-sub); }
+
+.neo-input-wrap.is-error {
+    box-shadow:
+        inset 5px 5px 12px var(--shadow-dark),
+        inset -5px -5px 12px var(--shadow-light),
+        0 0 0 2.5px rgba(196,112,112,0.45);
+}
+
+.neo-input-wrap.is-valid {
+    box-shadow:
+        inset 5px 5px 12px var(--shadow-dark),
+        inset -5px -5px 12px var(--shadow-light),
+        0 0 0 2.5px rgba(138,173,138,0.4);
+}
+
+/* ── Checkbox ── */
+.neo-checkbox-wrap {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: var(--bg);
+    box-shadow:
+        inset 3px 3px 7px var(--shadow-dark),
+        inset -3px -3px 7px var(--shadow-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.neo-checkbox {
+    appearance: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s ease-in-out;
+}
+
+.neo-checkbox:checked { background: var(--dark); }
+.neo-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px; left: 0;
+    font-size: 9px;
+    color: white;
+    font-weight: 700;
+}
+
+/* ── Google Button ── */
+.neo-btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 13px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-main);
+    background: var(--bg);
+    text-decoration: none;
+    box-shadow:
+        6px 6px 16px var(--shadow-dark),
+        -6px -6px 16px var(--shadow-light);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.neo-btn-google:hover {
+    box-shadow:
+        8px 8px 22px var(--shadow-dark),
+        -8px -8px 22px var(--shadow-light);
+    transform: translateY(-1px);
+    color: var(--darkest);
+}
+
+.neo-btn-google:active {
+    transform: translateY(0);
+    box-shadow:
+        inset 4px 4px 10px var(--shadow-dark),
+        inset -4px -4px 10px var(--shadow-light);
+}
+
+/* ── Primary Button ── */
+.neo-btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 13px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--dark));
+    border: none;
+    cursor: pointer;
+    box-shadow:
+        6px 6px 16px var(--shadow-dark),
+        -4px -4px 10px var(--shadow-light),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: all 0.3s ease-in-out;
+    letter-spacing: 0.1px;
+}
+
+.neo-btn-primary:hover {
+    background: linear-gradient(135deg, var(--dark), var(--darkest));
+    color: #fff;
+    box-shadow:
+        8px 8px 22px var(--shadow-dark),
+        -4px -4px 12px var(--shadow-light);
+    transform: translateY(-1px);
+}
+
+.neo-btn-primary:active {
+    transform: translateY(0);
+    box-shadow:
+        inset 4px 4px 10px rgba(107,90,70,0.35),
+        inset -3px -3px 8px rgba(255,255,255,0.25);
+}
+
+.btn-arrow {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.neo-btn-primary:hover .btn-arrow { transform: translateX(3px); }
+
+/* ── Secondary Button / Flat Button ── */
+.neo-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 13px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--dark);
+    background: var(--bg);
+    border: none;
+    cursor: pointer;
+    box-shadow:
+        4px 4px 12px var(--shadow-dark),
+        -4px -4px 12px var(--shadow-light);
+    transition: all 0.3s ease-in-out;
+}
+
+.neo-btn-secondary:hover {
+    box-shadow:
+        6px 6px 16px var(--shadow-dark),
+        -6px -6px 16px var(--shadow-light);
+    color: var(--darkest);
+}
+
+.neo-btn-secondary:active {
+    box-shadow:
+        inset 3px 3px 8px var(--shadow-dark),
+        inset -3px -3px 8px var(--shadow-light);
+}
+
+/* ── Nav Item / Menu Item ── */
+.neo-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.3s ease-in-out;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.neo-nav-item:hover {
+    background: rgba(203,185,164,0.15);
+    color: var(--text-main);
+    transform: translateY(-1px);
+}
+
+.neo-nav-item:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow:
+        inset 2px 2px 6px var(--shadow-dark),
+        inset -2px -2px 6px var(--shadow-light);
+}
+
+.neo-nav-item.is-active {
+    background: var(--bg);
+    color: var(--dark);
+    font-weight: 600;
+    box-shadow:
+        inset 4px 4px 10px var(--shadow-dark),
+        inset -4px -4px 10px var(--shadow-light);
+}
+
+.neo-nav-item.is-active:hover {
+    transform: translateY(0);
+}
+
+/* ── Link ── */
+.neo-link {
+    color: var(--dark);
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: inherit;
+    font-family: inherit;
+    padding: 0;
+    position: relative;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.neo-link::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 1px;
+    background: var(--dark);
+    transform: scaleX(0);
+    transition: transform 0.3s ease-in-out;
+    transform-origin: right;
+}
+
+.neo-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.neo-link:active {
+    transform: scale(0.98);
+    color: var(--darkest);
+}
+
+/* ── Divider ── */
+.neo-divider {
+    position: relative;
+    text-align: center;
+}
+
+.neo-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--mid), transparent);
+}
+
+.neo-divider span {
+    position: relative;
+    background: var(--bg);
+    padding: 0 13px;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   ACTIVE CLICK EFFECTS (Enhanced Responsiveness)
+   ═══════════════════════════════════════════════════ */
+
+/* Button hover lift and active press */
+button:not(.no-effect):hover {
+    transform: translateY(-1px);
+}
+
+button:not(.no-effect):active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Interactive elements with neo effects */
+.interactive-neo {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.interactive-neo:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        14px 14px 35px var(--shadow-dark),
+        -14px -14px 35px var(--shadow-light);
+}
+
+.interactive-neo:active {
+    transform: scale(0.98);
+    box-shadow:
+        inset 6px 6px 14px var(--shadow-dark),
+        inset -6px -6px 14px var(--shadow-light);
+}
+
+/* Smooth scale animations */
+.scale-on-hover {
+    transition: transform 0.3s ease-in-out;
+}
+
+.scale-on-hover:hover {
+    transform: scale(1.05);
+}
+
+.scale-on-hover:active {
+    transform: scale(0.95);
+}
+
+/* Ripple effect for flat surfaces */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.ripple-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-container::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ripple-container:active::after {
+    animation: ripple 0.6s ease-out;
+}
+
+/* Enhanced shadow depth on interaction */
+.shadow-lift {
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.shadow-lift:hover {
+    box-shadow:
+        16px 16px 40px var(--shadow-dark),
+        -16px -16px 40px var(--shadow-light);
+}
+
+.shadow-lift:active {
+    box-shadow:
+        inset 8px 8px 20px var(--shadow-dark),
+        inset -8px -8px 20px var(--shadow-light);
+}
+
+/* Utility classes for active effects */
+.active\:neo-pressed:active {
+    box-shadow:
+        inset 4px 4px 10px var(--shadow-dark),
+        inset -4px -4px 10px var(--shadow-light);
+}
+
+.active\:scale-95:active {
+    transform: scale(0.95);
+}
+
+.active\:scale-98:active {
+    transform: scale(0.98);
+}
+
+/* Smooth all transitions */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   CUSTOM NEOMORPHISM LOADER
+   ═══════════════════════════════════════════════════ */
+
+.neo-loader-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--dark));
+    z-index: 9999;
+    transition: width 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 0 10px var(--accent), 0 2px 4px rgba(0,0,0,0.1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }

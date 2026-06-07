@@ -1,80 +1,36 @@
 import './bootstrap';
+import Alpine from 'alpinejs';
+import './loading-bar';
+import './page-loader';
 
+window.Alpine = Alpine;
+
+Alpine.start();
+
+// Demo credential filler on login page
 document.querySelectorAll('[data-fill-email]').forEach((button) => {
     button.addEventListener('click', () => {
-        const input = document.querySelector('#email');
-        if (input) {
-            input.value = button.dataset.fillEmail;
-            input.focus();
+        const emailInput = document.querySelector('#email');
+        const passwordInput = document.querySelector('#password');
+        if (emailInput) {
+            emailInput.value = button.dataset.fillEmail;
+        }
+        if (passwordInput) {
+            passwordInput.value = 'password';
         }
     });
 });
 
-document.querySelectorAll('[data-open-panel]').forEach((button) => {
-    button.addEventListener('click', () => {
-        const panel = document.getElementById(button.dataset.openPanel);
-        panel?.classList.toggle('hidden');
-    });
-});
-
-document.querySelectorAll('[data-tab-target]').forEach((button) => {
-    button.addEventListener('click', () => {
-        const target = button.dataset.tabTarget;
-
-        document.querySelectorAll('[data-tab-target]').forEach((tab) => {
-            tab.classList.toggle('bg-stone-950', tab.dataset.tabTarget === target);
-            tab.classList.toggle('text-white', tab.dataset.tabTarget === target);
-            tab.classList.toggle('border', tab.dataset.tabTarget !== target);
-            tab.classList.toggle('border-stone-200', tab.dataset.tabTarget !== target);
-        });
-
-        document.querySelectorAll('[data-tab-panel]').forEach((panel) => {
-            panel.classList.toggle('hidden', panel.dataset.tabPanel !== target);
-        });
-    });
-});
-
-document.querySelectorAll('[data-filter-course], [data-filter-week]').forEach((button) => {
-    button.addEventListener('click', () => {
-        const course = button.dataset.filterCourse;
-        const week = button.dataset.filterWeek;
-
-        document.querySelectorAll('[data-vault-file]').forEach((file) => {
-            const matchCourse = !course || file.dataset.course === course;
-            const matchWeek = !week || file.dataset.week === week;
-            file.classList.toggle('hidden', !(matchCourse && matchWeek));
-        });
-    });
-});
-
-const toast = document.querySelector('[data-toast]');
-if (toast) {
-    let remaining = 10;
-    const countdown = toast.querySelector('[data-countdown]');
-    const timer = window.setInterval(() => {
-        remaining -= 1;
-        if (countdown) {
-            countdown.textContent = String(Math.max(remaining, 0));
+// File input display
+document.querySelectorAll('input[type="file"]').forEach((input) => {
+    input.addEventListener('change', () => {
+        const label = input.closest('label');
+        if (label && input.files.length > 0) {
+            const names = Array.from(input.files).map(f => f.name).join(', ');
+            const span = label.querySelector('span:last-child') || label;
+            if (span.tagName === 'SPAN') {
+                span.textContent = names;
+            }
         }
-
-        if (remaining <= 0) {
-            window.clearInterval(timer);
-            toast.remove();
-        }
-    }, 1000);
-
-    toast.querySelector('[data-trigger-undo]')?.addEventListener('click', () => {
-        document.querySelector('[data-undo-form]')?.requestSubmit();
     });
-}
-
-document.querySelector('[data-dismiss-ai]')?.addEventListener('click', (event) => {
-    const alert = event.currentTarget.closest('.rounded-lg');
-    const input = document.querySelector('[data-dismiss-ai-input]');
-
-    if (input) {
-        input.value = '1';
-    }
-
-    alert?.remove();
 });
